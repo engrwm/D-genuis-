@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D'genius Portal | Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .portal-container {
+            max-width: 450px;
+            margin: 60px auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-top: 5px solid var(--primary-color);
+        }
+        .portal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .portal-header h2 { color: var(--primary-color); }
+        .role-selector {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+            background: #eee;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        .role-btn {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            border-radius: 4px;
+        }
+        .role-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body style="background: var(--bg-light);">
+
+    <div class="portal-container">
+        <div class="portal-header">
+            <h2>D'genius International</h2>
+            <p>Welcome to the School Management Portal</p>
+        </div>
+
+        <div class="role-selector">
+            <button class="role-btn active" onclick="setRole('Student')">Student</button>
+            <button class="role-btn" onclick="setRole('Parent')">Parent</button>
+            <button class="role-btn" onclick="setRole('Staff')">Staff</button>
+        </div>
+
+        <form id="portalLoginForm">
+            <h3 id="currentRoleTitle" style="margin-bottom: 15px; color: #555;">Student Login</h3>
+            <div class="form-group">
+                <input type="text" id="portalId" placeholder="Portal ID / Username" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="portalPassword" placeholder="Password" required>
+            </div>
+            <button type="submit" class="btn btn-secondary">Secure Login</button>
+            <div id="portalFeedback" class="form-feedback"></div>
+        </form>
+        
+        <p style="text-align: center; margin-top: 20px;"><a href="index.html" style="color: var(--primary-color); text-decoration: none;"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+    </div>
+
+    <script>
+        function setRole(role) {
+            document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            document.getElementById('currentRoleTitle').innerText = `${role} Login`;
+            document.getElementById('portalId').placeholder = `${role} ID / Username`;
+        }
+
+        document.getElementById('portalLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('portalFeedback');
+            feedback.style.color = "red";
+            feedback.innerText = "Error: Invalid credentials or account not yet activated.";
+        });
+    </script>
+</body>
+</html>

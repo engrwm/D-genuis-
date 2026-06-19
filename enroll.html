@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D'genius | Admission Application</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .enroll-container {
+            max-width: 700px;
+            margin: 5px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media(max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body style="background: var(--bg-light); padding: 20px;">
+
+    <div class="enroll-container">
+        <div style="text-align: center; margin-bottom: 40px;">
+            <h2 style="color: var(--primary-color);">Admission Application Form</h2>
+            <p>Academic Session 2026/2027</p>
+        </div>
+
+        <form id="fullEnrollForm">
+            <h3 style="color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 5px; margin-bottom: 20px;">1. Child's Information</h3>
+            <div class="form-grid">
+                <div class="form-group"><input type="text" placeholder="First Name" required></div>
+                <div class="form-group"><input type="text" placeholder="Last Name" required></div>
+                <div class="form-group"><input type="date" placeholder="Date of Birth" required></div>
+                <div class="form-group">
+                    <select required>
+                        <option value="" disabled selected>Applying For Track</option>
+                        <option>Primary School</option>
+                        <option>Secondary School</option>
+                    </select>
+                </div>
+            </div>
+
+            <h3 style="color: var(--primary-color); border-bottom: 2px solid var(--secondary-color); padding-bottom: 5px; margin-top: 20px; margin-bottom: 20px;">2. Guardian Details</h3>
+            <div class="form-grid">
+                <div class="form-group"><input type="text" placeholder="Parent/Guardian Full Name" required></div>
+                <div class="form-group"><input type="tel" placeholder="Phone Number" required></div>
+                <div class="form-group" style="grid-column: span 2;"><input type="email" placeholder="Email Address" required></div>
+            </div>
+
+            <button type="submit" class="btn btn-secondary" style="margin-top: 20px;">Submit Online Application</button>
+            <div id="enrollFeedback" class="form-feedback"></div>
+        </form>
+
+        <p style="text-align: center; margin-top: 30px;"><a href="index.html" style="color: var(--primary-color); text-decoration: none;"><i class="fas fa-arrow-left"></i> Return to Homepage</a></p>
+    </div>
+
+    <script>
+        document.getElementById('fullEnrollForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('enrollFeedback');
+            feedback.style.color = "green";
+            feedback.innerHTML = "<h4>Application Submitted Successfully!</h4><p>An email acknowledgement and payment invoice for the processing fee has been generated for you.</p>";
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

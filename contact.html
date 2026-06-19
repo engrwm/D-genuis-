@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | D'genius</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">D'genius <span>International</span></div>
+        <nav><ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="academics.html">Academics</a></li><li><a href="admissions.html">Admissions</a></li><li><a href="contact.html" class="active">Contact</a></li></ul></nav>
+    </header>
+
+    <!-- Direct layout drop of original Contact Block -->
+    <section class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Get In Touch</h2>
+                <p>Have open questions regarding curriculum details, tuition payments, or transport routing networks? Connect with us directly.</p>
+                <div class="info-details">
+                    <p><i class="fas fa-map-marker-alt"></i> 12 Genius Avenue, Educational Zone</p>
+                    <p><i class="fas fa-phone"></i> +234 8088864822 DGENIUS</p>
+                    <p><i class="fas fa-envelope"></i> info@dgenius.edu.ng</p>
+                </div>
+            </div>
+            
+            <div class="contact-form-wrapper">
+                <form id="directContactForm">
+                    <h3>Send Message</h3>
+                    <div class="form-group"><input type="text" placeholder="Your Full Name" required></div>
+                    <div class="form-group"><input type="email" placeholder="Your Email Address" required></div>
+                    <div class="form-group"><textarea placeholder="Type your explicit message here..." style="width: 100%; padding: 12px; border-radius: 4px; border:1px solid #ddd; height: 100px;" required></textarea></div>
+                    <button type="submit" class="btn btn-secondary">Send Direct Message</button>
+                    <div id="contactMsgFeedback" class="form-feedback"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer><p>&copy; 2026 D'genius International School. All Rights Reserved.</p></footer>
+
+    <script>
+        document.getElementById('directContactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fb = document.getElementById('contactMsgFeedback');
+            fb.style.color = "green";
+            fb.innerText = "Message sent successfully! Our administrative secretary will reply shortly.";
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>

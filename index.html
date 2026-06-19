@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D'genius International School | Excellence in Education</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-family-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>
+            <span><i class="fas fa-envelope"></i> info@dgenius.edu.ng</span>
+            <span><i class="fas fa-phone"></i> +234 8088864822 DGENIUS</span>
+        </div>
+        <div>
+            <a href="portal.html" class="portal-btn">Portal Login</a>
+
+        </div>
+    </div>
+
+    <header>
+        <nav>
+    <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="academics.html">Academics</a></li>
+        <li><a href="admissions.html">Admissions</a></li>
+        <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger">
+        <i class="fas fa-bars"></i>
+    </div>
+</nav>
+
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Nurturing the Next Generation of Geniuses</h1>
+            <p>A world-class learning environment for Primary & Secondary education focused on academic excellence and moral leadership.</p>
+            <a href="enroll.html" class="btn btn-primary">Enroll Your Child Today</a>
+
+        </div>
+    </section>
+
+    <section id="academics" class="academics-section">
+        <div class="section-title">
+            <h2>Our Academic Programs</h2>
+            <p>Tailored pathways designed to bring out the unique genius in every child.</p>
+        </div>
+        
+        <div class="academic-cards">
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-child"></i></div>
+                <h3>Primary School</h3>
+                <p>Building a rock-solid foundation in literacy, numeracy, critical thinking, and social-emotional development for early learners.</p>
+                <ul class="card-list">
+                    <li><i class="fas fa-check"></i> Montessori Foundations</li>
+                    <li><i class="fas fa-check"></i> STEM-based Interactive Coding</li>
+                    <li><i class="fas fa-check"></i> Arts and Creative Expression</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-user-graduate"></i></div>
+                <h3>Secondary School</h3>
+                <p>Preparing future leaders through rigorous academic curricula, laboratory research, leadership camps, and career mentoring.</p>
+                <ul class="card-list">
+                    <li><i class="fas fa-check"></i> British & Nigerian Curricula</li>
+                    <li><i class="fas fa-check"></i> Advanced Science & Tech Labs</li>
+                    <li><i class="fas fa-check"></i> Sports & Debate Laureates</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="stat-item">
+            <h3 class="counter" data-target="98">0</h3>
+            <p>% Success Rate</p>
+        </div>
+        <div class="stat-item">
+            <h3 class="counter" data-target="25">0</h3>
+            <p>Average Class Size</p>
+        </div>
+        <div class="stat-item">
+            <h3 class="counter" data-target="50">0</h3>
+            <p>Expert Educators</p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact-section">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h2>Ready to Join Us?</h2>
+                <p>Reach out to our admissions team today or schedule a physical tour of our state-of-the-art campus facilities.</p>
+                <div class="info-details">
+                    <p><i class="fas fa-map-marker-alt"></i> 12 Genius Avenue, Educational Zone</p>
+                    <p><i class="fas fa-clock"></i> Mon - Fri: 8:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+            
+            <div class="contact-form-wrapper">
+                <form id="admissionForm">
+                    <h3>Inquiry Form</h3>
+                    <div class="form-group">
+                        <input type="text" id="parentName" placeholder="Parent/Guardian Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <select id="level" required>
+                            <option value="" disabled selected>Select Level of Interest</option>
+                            <option value="primary">Primary School</option>
+                            <option value="secondary">Secondary School</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Submit Request</button>
+                    <div id="formFeedback" class="form-feedback"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 D'genius International School. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
