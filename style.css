@@ -333,3 +333,76 @@ footer {
     .hero-content h1 { font-size: 32px; }
     .stats-section { flex-direction: column; gap: 30px; }
 }
+/* --- 3D Flip Book Component --- */
+.book-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 20px;
+    background: #eef2f5;
+    perspective: 1500px; /* Crucial for 3D depth perception */
+}
+
+.book {
+    position: relative;
+    width: 340px;
+    height: 450px;
+    transition: transform 0.5s;
+    transform-style: preserve-3d;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    transform-origin: left center; /* Flips from the left spine edge like a book */
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+    cursor: pointer;
+    z-index: 1;
+}
+
+.page-front, .page-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding: 30px;
+    border-radius: 0 8px 8px 0;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    backface-visibility: hidden; /* Hides content when flipped backwards */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.page-front {
+    background: #ffffff;
+    color: var(--text-dark);
+    border-left: 4px solid var(--secondary-color);
+}
+
+.page-back {
+    background: #fdfdfd;
+    color: var(--text-dark);
+    transform: rotateY(180deg); /* Pre-rotates the backside */
+    border-right: 4px solid var(--primary-color);
+    border-radius: 8px 0 0 8px;
+}
+
+/* Specific Cover Styling */
+.page.cover .page-front {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Turned/Flipped State Class */
+.page.flipped {
+    transform: rotateY(-180deg);
+}
+
+/* Layering indices to avoid rendering overlap glitches */
+#page1 { z-index: 3; }
+#page2 { z-index: 2; }
+#page3 { z-index: 1; }

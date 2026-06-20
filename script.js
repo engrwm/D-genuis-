@@ -62,3 +62,26 @@ document.addEventListener("DOMContentLoaded", () => {
         form.reset();
     });
 });
+function flipPage(pageNumber) {
+    const page = document.getElementById(`page${pageNumber}`);
+    
+    if (!page.classList.contains("flipped")) {
+        // Flip forward
+        page.classList.add("flipped");
+        
+        // Push z-index lower down down instantly after flip finishes to avoid blocking underlying active pages
+        setTimeout(() => {
+            if(pageNumber === 1) page.style.zIndex = 1;
+            if(pageNumber === 2) page.style.zIndex = 2;
+        }, 300);
+    } else {
+        // Flip backward (Unflip)
+        page.classList.remove("flipped");
+        
+        // Re-raise z-index priority safely
+        setTimeout(() => {
+            if(pageNumber === 1) page.style.zIndex = 3;
+            if(pageNumber === 2) page.style.zIndex = 2;
+        }, 100);
+    }
+}
