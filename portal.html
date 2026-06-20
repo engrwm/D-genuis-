@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>D'genius Portal | Login</title>
+    <title>D'genius Portal | Access Gateway</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -18,9 +18,10 @@
         }
         .portal-header {
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
         .portal-header h2 { color: var(--primary-color); }
+        
         .role-selector {
             display: flex;
             justify-content: space-between;
@@ -43,6 +44,24 @@
             background: var(--primary-color);
             color: white;
         }
+        .toggle-view-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .toggle-view-text a {
+            color: var(--primary-color);
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .toggle-view-text a:hover {
+            text-decoration: underline;
+        }
+        /* Hidden by default */
+        .hidden-form {
+            display: none;
+        }
     </style>
 </head>
 <body style="background: var(--bg-light);">
@@ -50,7 +69,7 @@
     <div class="portal-container">
         <div class="portal-header">
             <h2>D'genius International</h2>
-            <p>Welcome to the School Management Portal</p>
+            <p id="portalSubheading">Welcome to the School Management Portal</p>
         </div>
 
         <div class="role-selector">
@@ -60,33 +79,104 @@
         </div>
 
         <form id="portalLoginForm">
-            <h3 id="currentRoleTitle" style="margin-bottom: 15px; color: #555;">Student Login</h3>
+            <h3 id="loginTitle" style="margin-bottom: 15px; color: #555;">Student Login</h3>
             <div class="form-group">
-                <input type="text" id="portalId" placeholder="Portal ID / Username" required>
+                <input type="text" id="portalId" placeholder="Student ID / Username" required>
             </div>
             <div class="form-group">
                 <input type="password" id="portalPassword" placeholder="Password" required>
             </div>
             <button type="submit" class="btn btn-secondary">Secure Login</button>
-            <div id="portalFeedback" class="form-feedback"></div>
+            <div id="loginFeedback" class="form-feedback"></div>
+            
+            <p class="toggle-view-text">
+                Don't have an account? <a onclick="switchView('signup')">Create Account / Register</a>
+            </p>
+        </form>
+
+        <form id="portalSignUpForm" class="hidden-form">
+            <h3 id="signupTitle" style="margin-bottom: 15px; color: #555;">Student Registration</h3>
+            <div class="form-group">
+                <input type="text" id="regName" placeholder="Full Name" required>
+            </div>
+            <div class="form-group">
+                <input type="email" id="regEmail" placeholder="Email Address" required>
+            </div>
+            <div class="form-group">
+                <input type="text" id="regRef" placeholder="Admission Number / File Ref" required>
+            </div>
+            <div class="form-group">
+                <input type="password" id="regPassword" placeholder="Create Password" required>
+            </div>
+            <button type="submit" class="btn btn-secondary" style="background-color: #28a745;">Submit Registration</button>
+            <div id="signupFeedback" class="form-feedback"></div>
+            
+            <p class="toggle-view-text">
+                Already have an account? <a onclick="switchView('login')">Login here</a>
+            </p>
         </form>
         
-        <p style="text-align: center; margin-top: 20px;"><a href="index.html" style="color: var(--primary-color); text-decoration: none;"><i class="fas fa-arrow-left"></i> Back to Home</a></p>
+        <p style="text-align: center; margin-top: 25px;">
+            <a href="index.html" style="color: var(--text-dark); text-decoration: none; font-size: 14px;">
+                <i class="fas fa-arrow-left"></i> Back to Home
+            </a>
+        </p>
     </div>
 
     <script>
+        let currentRole = "Student";
+
+        // Handle shifting roles (Student, Parent, Staff)
         function setRole(role) {
+            currentRole = role;
+            
+            // Adjust active tab layout class
             document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
             event.target.classList.add('active');
-            document.getElementById('currentRoleTitle').innerText = `${role} Login`;
+            
+            // Update Text Headers & Placeholders based on state dynamically
+            document.getElementById('loginTitle').innerText = `${role} Login`;
+            document.getElementById('signupTitle').innerText = `${role} Registration`;
+            
             document.getElementById('portalId').placeholder = `${role} ID / Username`;
+            document.getElementById('regRef').placeholder = role === 'Student' ? 'Admission Number' : (role === 'Staff' ? 'Staff Employment ID' : 'Child\'s Admission Number');
         }
 
+        // Handle Toggling between Login Form and Sign Up Form
+        function switchView(view) {
+            const loginForm = document.getElementById('portalLoginForm');
+            const signupForm = document.getElementById('portalSignUpForm');
+            const subheading = document.getElementById('portalSubheading');
+
+            if(view === 'signup') {
+                loginForm.style.display = "none";
+                signupForm.style.display = "block";
+                subheading.innerText = "Account Access Request Wizard";
+            } else {
+                loginForm.style.display = "block";
+                signupForm.style.display = "none";
+                subheading.innerText = "Welcome to the School Management Portal";
+            }
+            
+            // Clear any lingering old messages when switching pages
+            document.getElementById('loginFeedback').innerText = "";
+            document.getElementById('signupFeedback').innerText = "";
+        }
+
+        // Submit actions execution simulation
         document.getElementById('portalLoginForm').addEventListener('submit', (e) => {
             e.preventDefault();
-            const feedback = document.getElementById('portalFeedback');
+            const feedback = document.getElementById('loginFeedback');
             feedback.style.color = "red";
-            feedback.innerText = "Error: Invalid credentials or account not yet activated.";
+            feedback.innerText = "Error: Invalid credentials or account not yet verified by system administrator.";
+        });
+
+        document.getElementById('portalSignUpForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const feedback = document.getElementById('signupFeedback');
+            feedback.style.color = "green";
+            feedback.innerHTML = `<strong>Registration Requested!</strong><br>An activation link has been dispatched to your email for security checks.`;
+            e.target.reset();
         });
     </script>
 </body>
